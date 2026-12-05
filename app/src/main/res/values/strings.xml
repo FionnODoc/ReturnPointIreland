@@ -27,4 +27,9 @@
     <string name="demo_label">Demo</string>
     <string name="delete_dialog_title">Delete return point?</string>
     <string name="delete_dialog_message">This cannot be undone.</string>
+    <string name="menu_delete_all">Delete all</string>
+    <string name="delete_all_dialog_title">Delete all return points?</string>
+    <string name="delete_all_dialog_message">Every return point will be removed. This cannot be undone.</string>
+    <string name="delete_all_done">All return points deleted</string>
+    <string name="nothing_to_delete">There are no return points to delete</string>
 </resources>
