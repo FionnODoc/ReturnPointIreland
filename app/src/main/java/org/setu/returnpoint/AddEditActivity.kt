@@ -1,10 +1,14 @@
 package org.setu.returnpoint
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.textfield.TextInputEditText
@@ -23,6 +27,9 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var addressLayout: TextInputLayout
     private lateinit var townLayout: TextInputLayout
     private lateinit var countyLayout: TextInputLayout
+
+    private lateinit var imagePreview: ImageView
+    private var selectedImageUri: Uri? = null
 
     private var original: ReturnPoint? = null
 
@@ -44,6 +51,30 @@ class AddEditActivity : AppCompatActivity() {
         addressLayout = findViewById(R.id.addressLayout)
         townLayout = findViewById(R.id.townLayout)
         countyLayout = findViewById(R.id.countyLayout)
+
+        imagePreview = findViewById(R.id.imageViewAdd)
+
+        val imagePicker =
+            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+                if (uri != null) {
+                    // Keep access to the photo after the app restarts, when the provider allows it.
+                    try {
+                        contentResolver.takePersistableUriPermission(
+                            uri,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        )
+                    } catch (_: SecurityException) {
+                        // Some providers do not grant persistable access.
+                    }
+
+                    selectedImageUri = uri
+                    imagePreview.setImageURI(uri)
+                }
+            }
+
+        findViewById<Button>(R.id.imagePickButton).setOnClickListener {
+            imagePicker.launch(arrayOf("image/*"))
+        }
 
         countyInput.setAdapter(
             ArrayAdapter(
@@ -105,6 +136,14 @@ class AddEditActivity : AppCompatActivity() {
         countyInput.setText(point.county, false)
         methodInput.setText(point.returnMethod.label, false)
         notesInput.setText(point.notes)
+
+        selectedImageUri = point.imageUri?.let { Uri.parse(it) }
+
+        if (selectedImageUri != null) {
+            imagePreview.setImageURI(selectedImageUri)
+        } else {
+            imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
     }
 
     private fun savePoint() {
@@ -119,7 +158,8 @@ class AddEditActivity : AppCompatActivity() {
             town = townInput.text.toString().trim(),
             county = countyInput.text.toString(),
             returnMethod = method,
-            notes = notesInput.text.toString().trim()
+            notes = notesInput.text.toString().trim(),
+            imageUri = selectedImageUri?.toString()
         )
 
         val errors = validate(draft)

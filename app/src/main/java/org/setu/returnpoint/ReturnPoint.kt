@@ -23,7 +23,8 @@ data class ReturnPoint(
     val returnMethod: ReturnMethod = ReturnMethod.UNKNOWN,
     val notes: String = "",
     val isFavourite: Boolean = false,
-    val isDemo: Boolean = false
+    val isDemo: Boolean = false,
+    val imageUri: String? = null
 )
 
 fun validate(point: ReturnPoint): Map<String, String> {
