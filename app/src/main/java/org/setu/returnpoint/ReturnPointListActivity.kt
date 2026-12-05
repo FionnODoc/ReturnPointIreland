@@ -125,11 +125,12 @@ class ReturnPointListActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == R.id.action_add) {
-            startActivity(Intent(this, AddEditActivity::class.java))
-            return true
+        when (item.itemId) {
+            R.id.action_add -> startActivity(Intent(this, AddEditActivity::class.java))
+            R.id.action_delete_all -> confirmDeleteAll()
+            else -> return super.onOptionsItemSelected(item)
         }
-        return super.onOptionsItemSelected(item)
+        return true
     }
 
     override fun onResume() {
@@ -190,5 +191,27 @@ class ReturnPointListActivity : AppCompatActivity() {
     private fun deletePoint(point: ReturnPoint) {
         AppData.returnPoints.delete(point.id)
         refreshList()
+    }
+
+    private fun confirmDeleteAll() {
+        if (AppData.returnPoints.findAll().isEmpty()) {
+            Toast.makeText(this, R.string.nothing_to_delete, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_all_dialog_title)
+            .setMessage(R.string.delete_all_dialog_message)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.delete) { _, _ ->
+                deleteAllPoints()
+            }
+            .show()
+    }
+
+    private fun deleteAllPoints() {
+        AppData.returnPoints.deleteAll()
+        refreshList()
+        Toast.makeText(this, R.string.delete_all_done, Toast.LENGTH_SHORT).show()
     }
 }

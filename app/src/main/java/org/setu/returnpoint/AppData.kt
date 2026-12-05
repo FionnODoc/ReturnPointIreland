@@ -14,9 +14,11 @@ object AppData {
             "return_points.json"
         )
 
+        val isFirstRun = !file.exists()
+
         returnPoints = ReturnPointStore(file)
 
-        if (returnPoints.findAll().isEmpty()) {
+        if (isFirstRun) {
             addDemoRecords()
         }
     }

@@ -66,4 +66,9 @@ class ReturnPointStore(private val file: File) {
         }
         return removed
     }
+
+    fun deleteAll() {
+        points.clear()
+        save()
+    }
 }
