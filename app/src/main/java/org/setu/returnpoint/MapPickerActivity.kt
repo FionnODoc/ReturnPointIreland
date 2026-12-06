@@ -16,7 +16,7 @@ class MapPickerActivity : AppCompatActivity() {
     private lateinit var map: MapView
     private var selectedPoint: GeoPoint? = null
     private var marker: Marker? = null
-    private var markerTitle = "Selected location"
+    private lateinit var markerTitle: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +32,8 @@ class MapPickerActivity : AppCompatActivity() {
         val lat = intent.getDoubleExtra("latitude", 52.245954)
         val lon = intent.getDoubleExtra("longitude", -7.139539)
         val start = GeoPoint(lat, lon)
+
+        markerTitle = getString(R.string.selected_location)
 
         val title = intent.getStringExtra("title")
         if (!title.isNullOrBlank()) {

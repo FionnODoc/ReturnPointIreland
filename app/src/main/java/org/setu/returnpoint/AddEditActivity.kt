@@ -188,7 +188,7 @@ class AddEditActivity : AppCompatActivity() {
         if (point == null) {
             Toast.makeText(
                 this,
-                "Return point not found",
+                R.string.point_not_found,
                 Toast.LENGTH_SHORT
             ).show()
 
@@ -274,7 +274,7 @@ class AddEditActivity : AppCompatActivity() {
 
         Toast.makeText(
             this,
-            "Return point saved",
+            R.string.point_saved,
             Toast.LENGTH_SHORT
         ).show()
 

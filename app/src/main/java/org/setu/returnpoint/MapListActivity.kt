@@ -109,8 +109,12 @@ class MapListActivity : AppCompatActivity() {
 
         txtTitle.text = point.name
 
-        txtDescription.text =
-            "${point.address}, ${point.town}\n${point.returnMethod.label}"
+        txtDescription.text = getString(
+            R.string.map_description,
+            point.address,
+            point.town,
+            point.returnMethod.label
+        )
 
         if (point.imageUri != null) {
             imgPlace.setImageURI(
