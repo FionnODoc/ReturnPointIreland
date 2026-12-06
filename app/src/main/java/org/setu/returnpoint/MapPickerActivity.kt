@@ -16,6 +16,7 @@ class MapPickerActivity : AppCompatActivity() {
     private lateinit var map: MapView
     private var selectedPoint: GeoPoint? = null
     private var marker: Marker? = null
+    private var markerTitle = "Selected location"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +32,11 @@ class MapPickerActivity : AppCompatActivity() {
         val lat = intent.getDoubleExtra("latitude", 52.245954)
         val lon = intent.getDoubleExtra("longitude", -7.139539)
         val start = GeoPoint(lat, lon)
+
+        val title = intent.getStringExtra("title")
+        if (!title.isNullOrBlank()) {
+            markerTitle = title
+        }
 
         map.controller.setZoom(18.0)
         map.controller.setCenter(start)
@@ -72,7 +78,7 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         marker?.position = point
-        marker?.title = "Selected location"
+        marker?.title = markerTitle
         map.invalidate()
     }
 
@@ -94,7 +100,10 @@ class MapPickerActivity : AppCompatActivity() {
     private fun showExistingMarkers() {
         val points = AppData.returnPoints.findAll()
 
-        points.forEach { returnPoint ->
+        // The point being edited is shown by the selected marker instead.
+        val editingId = intent.getLongExtra("id", -1L)
+
+        points.filter { it.id != editingId }.forEach { returnPoint ->
             val lat = returnPoint.latitude
             val lng = returnPoint.longitude
 

@@ -106,6 +106,17 @@ class AddEditActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.buttonLoc).setOnClickListener {
             val intent = Intent(this, MapPickerActivity::class.java)
+
+            // Start the map at the location already in the form, if there is one.
+            val latitude = latitudeInput.text.toString().toDoubleOrNull()
+            val longitude = longitudeInput.text.toString().toDoubleOrNull()
+            if (latitude != null && longitude != null) {
+                intent.putExtra("latitude", latitude)
+                intent.putExtra("longitude", longitude)
+            }
+            intent.putExtra("title", nameInput.text.toString().trim())
+            intent.putExtra("id", original?.id ?: -1L)
+
             mapPicker.launch(intent)
         }
 
