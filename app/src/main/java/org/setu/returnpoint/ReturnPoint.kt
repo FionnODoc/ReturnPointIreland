@@ -30,7 +30,9 @@ data class ReturnPoint(
     val isFavourite: Boolean = false,
     val isDemo: Boolean = false,
     val imageUri: String? = null,
-    val lastVisited: Long? = null
+    val lastVisited: Long? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null
 )
 
 fun validate(point: ReturnPoint): Map<String, String> {
@@ -47,6 +49,23 @@ fun validate(point: ReturnPoint): Map<String, String> {
     }
     if (point.county !in irishCounties) {
         errors["county"] = "Choose a county from the list"
+    }
+
+    // Location is optional, but if one coordinate is given both are needed.
+    val lat = point.latitude
+    val lng = point.longitude
+
+    if (lat == null && lng != null) {
+        errors["latitude"] = "Enter a latitude as well"
+    }
+    if (lng == null && lat != null) {
+        errors["longitude"] = "Enter a longitude as well"
+    }
+    if (lat != null && !(lat.isFinite() && lat in -90.0..90.0)) {
+        errors["latitude"] = "Latitude must be between -90 and 90"
+    }
+    if (lng != null && !(lng.isFinite() && lng in -180.0..180.0)) {
+        errors["longitude"] = "Longitude must be between -180 and 180"
     }
 
     return errors

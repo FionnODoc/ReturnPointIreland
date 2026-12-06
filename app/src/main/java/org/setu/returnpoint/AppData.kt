@@ -30,6 +30,8 @@ object AppData {
                 address = "1 Example Street",
                 town = "Waterford",
                 county = "Waterford",
+                latitude = 52.2593,
+                longitude = -7.1101,
                 returnMethod = ReturnMethod.RVM,
                 notes = "Demo record",
                 isDemo = true
@@ -41,6 +43,8 @@ object AppData {
                 address = "2 Sample Road",
                 town = "Galway",
                 county = "Galway",
+                latitude = 53.2707,
+                longitude = -9.0568,
                 returnMethod = ReturnMethod.MANUAL,
                 notes = "Demo record",
                 isDemo = true
@@ -52,6 +56,8 @@ object AppData {
                 address = "3 Placeholder Avenue",
                 town = "Cork",
                 county = "Cork",
+                latitude = 51.8985,
+                longitude = -8.4756,
                 returnMethod = ReturnMethod.UNKNOWN,
                 notes = "Demo record",
                 isDemo = true

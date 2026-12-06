@@ -26,11 +26,15 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var methodInput: AutoCompleteTextView
     private lateinit var notesInput: TextInputEditText
     private lateinit var lastVisitedInput: TextInputEditText
+    private lateinit var latitudeInput: TextInputEditText
+    private lateinit var longitudeInput: TextInputEditText
 
     private lateinit var nameLayout: TextInputLayout
     private lateinit var addressLayout: TextInputLayout
     private lateinit var townLayout: TextInputLayout
     private lateinit var countyLayout: TextInputLayout
+    private lateinit var latitudeLayout: TextInputLayout
+    private lateinit var longitudeLayout: TextInputLayout
 
     private lateinit var imagePreview: ImageView
     private var selectedImageUri: Uri? = null
@@ -52,11 +56,15 @@ class AddEditActivity : AppCompatActivity() {
         methodInput = findViewById(R.id.methodInput)
         notesInput = findViewById(R.id.notesInput)
         lastVisitedInput = findViewById(R.id.lastVisitedInput)
+        latitudeInput = findViewById(R.id.latitudeInput)
+        longitudeInput = findViewById(R.id.longitudeInput)
 
         nameLayout = findViewById(R.id.nameLayout)
         addressLayout = findViewById(R.id.addressLayout)
         townLayout = findViewById(R.id.townLayout)
         countyLayout = findViewById(R.id.countyLayout)
+        latitudeLayout = findViewById(R.id.latitudeLayout)
+        longitudeLayout = findViewById(R.id.longitudeLayout)
 
         imagePreview = findViewById(R.id.imageViewAdd)
 
@@ -167,6 +175,9 @@ class AddEditActivity : AppCompatActivity() {
         methodInput.setText(point.returnMethod.label, false)
         notesInput.setText(point.notes)
 
+        point.latitude?.let { latitudeInput.setText(it.toString()) }
+        point.longitude?.let { longitudeInput.setText(it.toString()) }
+
         selectedDate = point.lastVisited
         selectedDate?.let { lastVisitedInput.setText(formatDate(it)) }
 
@@ -185,6 +196,13 @@ class AddEditActivity : AppCompatActivity() {
             .find { it.label == methodInput.text.toString() }
             ?: ReturnMethod.UNKNOWN
 
+        // Blank means no location; text that is not a number becomes null here
+        // and is reported below.
+        val latitudeText = latitudeInput.text.toString().trim()
+        val longitudeText = longitudeInput.text.toString().trim()
+        val latitude = latitudeText.toDoubleOrNull()
+        val longitude = longitudeText.toDoubleOrNull()
+
         val draft = (original ?: ReturnPoint()).copy(
             name = nameInput.text.toString().trim(),
             address = addressInput.text.toString().trim(),
@@ -193,15 +211,26 @@ class AddEditActivity : AppCompatActivity() {
             returnMethod = method,
             notes = notesInput.text.toString().trim(),
             imageUri = selectedImageUri?.toString(),
-            lastVisited = selectedDate
+            lastVisited = selectedDate,
+            latitude = latitude,
+            longitude = longitude
         )
 
-        val errors = validate(draft)
+        val errors = validate(draft).toMutableMap()
+
+        if (latitudeText.isNotEmpty() && latitude == null) {
+            errors["latitude"] = getString(R.string.error_not_a_number)
+        }
+        if (longitudeText.isNotEmpty() && longitude == null) {
+            errors["longitude"] = getString(R.string.error_not_a_number)
+        }
 
         nameLayout.error = errors["name"]
         addressLayout.error = errors["address"]
         townLayout.error = errors["town"]
         countyLayout.error = errors["county"]
+        latitudeLayout.error = errors["latitude"]
+        longitudeLayout.error = errors["longitude"]
 
         if (errors.isNotEmpty()) {
             return
