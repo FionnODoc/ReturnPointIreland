@@ -152,6 +152,16 @@ class AddEditActivity : AppCompatActivity() {
             loadExistingPoint(id)
         }
 
+        // After a rotation, put back the photo and date chosen before it.
+        if (savedInstanceState != null) {
+            selectedImageUri = savedInstanceState.getString("imageUri")?.let { Uri.parse(it) }
+            selectedImageUri?.let { imagePreview.setImageURI(it) }
+
+            if (savedInstanceState.containsKey("lastVisited")) {
+                selectedDate = savedInstanceState.getLong("lastVisited")
+            }
+        }
+
         saveButton.setOnClickListener {
             savePoint()
         }
@@ -159,6 +169,15 @@ class AddEditActivity : AppCompatActivity() {
         cancelButton.setOnClickListener {
             finish()
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+
+        // The text fields save themselves, but these two values only live in
+        // variables, so they would be lost when the activity is recreated.
+        outState.putString("imageUri", selectedImageUri?.toString())
+        selectedDate?.let { outState.putLong("lastVisited", it) }
     }
 
     private fun showDatePicker() {
@@ -188,7 +207,7 @@ class AddEditActivity : AppCompatActivity() {
         if (point == null) {
             Toast.makeText(
                 this,
-                "Return point not found",
+                R.string.point_not_found,
                 Toast.LENGTH_SHORT
             ).show()
 
@@ -274,7 +293,7 @@ class AddEditActivity : AppCompatActivity() {
 
         Toast.makeText(
             this,
-            "Return point saved",
+            R.string.point_saved,
             Toast.LENGTH_SHORT
         ).show()
 

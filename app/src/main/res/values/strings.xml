@@ -46,4 +46,10 @@
     <string name="map_select_hint">Tap a marker to see its details</string>
     <string name="map_empty">No return points have a location yet. Add one from the form with Set location on map.</string>
     <string name="menu_night_mode">Night mode</string>
+    <string name="point_not_found">Return point not found</string>
+    <string name="point_saved">Return point saved</string>
+    <string name="use_this_location">Use this location</string>
+    <string name="selected_location">Selected location</string>
+    <string name="location_format">%1$s, Co. %2$s</string>
+    <string name="map_description">%1$s, %2$s\n%3$s</string>
 </resources>

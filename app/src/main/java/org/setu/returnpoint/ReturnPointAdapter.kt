@@ -81,8 +81,11 @@ class ReturnPointAdapter(
 
         holder.nameText.text = point.name
 
-        holder.locationText.text =
-            "${point.town}, Co. ${point.county}"
+        holder.locationText.text = holder.itemView.context.getString(
+            R.string.location_format,
+            point.town,
+            point.county
+        )
 
         holder.methodText.text = point.returnMethod.label
 
