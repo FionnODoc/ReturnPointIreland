@@ -31,6 +31,9 @@ class ReturnPointAdapter(
         val methodText: TextView =
             itemView.findViewById(R.id.methodText)
 
+        val lastVisitedText: TextView =
+            itemView.findViewById(R.id.lastVisitedText)
+
         val demoText: TextView =
             itemView.findViewById(R.id.demoText)
 
@@ -82,6 +85,18 @@ class ReturnPointAdapter(
             "${point.town}, Co. ${point.county}"
 
         holder.methodText.text = point.returnMethod.label
+
+        val lastVisited = point.lastVisited
+
+        if (lastVisited != null) {
+            holder.lastVisitedText.text = holder.itemView.context.getString(
+                R.string.last_visited,
+                formatDate(lastVisited)
+            )
+            holder.lastVisitedText.visibility = View.VISIBLE
+        } else {
+            holder.lastVisitedText.visibility = View.GONE
+        }
 
         holder.demoText.visibility =
             if (point.isDemo) View.VISIBLE else View.GONE

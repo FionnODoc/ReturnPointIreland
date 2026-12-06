@@ -34,4 +34,7 @@
     <string name="delete_all_dialog_message">Every return point will be removed. This cannot be undone.</string>
     <string name="delete_all_done">All return points deleted</string>
     <string name="nothing_to_delete">There are no return points to delete</string>
+    <string name="hint_last_visited">Last visited (optional)</string>
+    <string name="pick_date_title">When did you last visit?</string>
+    <string name="last_visited">Last visited: %1$s</string>
 </resources>
