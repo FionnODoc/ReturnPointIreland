@@ -5,10 +5,15 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.google.android.material.appbar.MaterialToolbar
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Must be called before super.onCreate so the splash theme is swapped
+        // for the normal theme once the app is ready.
+        installSplashScreen()
+
         super.onCreate(savedInstanceState)
 
         AppData.initialize(this)

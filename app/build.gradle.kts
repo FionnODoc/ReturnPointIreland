@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation("com.google.code.gson:gson:2.13.2")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    implementation("androidx.core:core-splashscreen:1.0.1")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
