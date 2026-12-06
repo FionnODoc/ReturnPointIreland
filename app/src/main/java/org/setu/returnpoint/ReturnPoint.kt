@@ -1,5 +1,10 @@
 package org.setu.returnpoint
 
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
 enum class ReturnMethod(val label: String) {
     RVM("Reverse vending machine"),
     MANUAL("Manual (at the counter)"),
@@ -24,7 +29,8 @@ data class ReturnPoint(
     val notes: String = "",
     val isFavourite: Boolean = false,
     val isDemo: Boolean = false,
-    val imageUri: String? = null
+    val imageUri: String? = null,
+    val lastVisited: Long? = null
 )
 
 fun validate(point: ReturnPoint): Map<String, String> {
@@ -44,6 +50,14 @@ fun validate(point: ReturnPoint): Map<String, String> {
     }
 
     return errors
+}
+
+// MaterialDatePicker gives the selected day as milliseconds at midnight UTC,
+// so the date is formatted in UTC to show the same day that was picked.
+fun formatDate(millis: Long): String {
+    val format = SimpleDateFormat("d MMM yyyy", Locale.getDefault())
+    format.timeZone = TimeZone.getTimeZone("UTC")
+    return format.format(Date(millis))
 }
 
 fun mapsQuery(point: ReturnPoint): String {

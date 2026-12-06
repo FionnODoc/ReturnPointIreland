@@ -11,6 +11,9 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.datepicker.CalendarConstraints
+import com.google.android.material.datepicker.DateValidatorPointBackward
+import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 
@@ -22,6 +25,7 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var countyInput: AutoCompleteTextView
     private lateinit var methodInput: AutoCompleteTextView
     private lateinit var notesInput: TextInputEditText
+    private lateinit var lastVisitedInput: TextInputEditText
 
     private lateinit var nameLayout: TextInputLayout
     private lateinit var addressLayout: TextInputLayout
@@ -30,6 +34,7 @@ class AddEditActivity : AppCompatActivity() {
 
     private lateinit var imagePreview: ImageView
     private var selectedImageUri: Uri? = null
+    private var selectedDate: Long? = null
 
     private var original: ReturnPoint? = null
 
@@ -46,6 +51,7 @@ class AddEditActivity : AppCompatActivity() {
         countyInput = findViewById(R.id.countyInput)
         methodInput = findViewById(R.id.methodInput)
         notesInput = findViewById(R.id.notesInput)
+        lastVisitedInput = findViewById(R.id.lastVisitedInput)
 
         nameLayout = findViewById(R.id.nameLayout)
         addressLayout = findViewById(R.id.addressLayout)
@@ -93,6 +99,10 @@ class AddEditActivity : AppCompatActivity() {
         )
         methodInput.setText(ReturnMethod.UNKNOWN.label, false)
 
+        lastVisitedInput.setOnClickListener {
+            showDatePicker()
+        }
+
         val saveButton = findViewById<Button>(R.id.saveButton)
         val cancelButton = findViewById<Button>(R.id.cancelButton)
 
@@ -111,6 +121,26 @@ class AddEditActivity : AppCompatActivity() {
         cancelButton.setOnClickListener {
             finish()
         }
+    }
+
+    private fun showDatePicker() {
+        // Only allow today or earlier, as a visit cannot be in the future.
+        val constraints = CalendarConstraints.Builder()
+            .setValidator(DateValidatorPointBackward.now())
+            .build()
+
+        val picker = MaterialDatePicker.Builder.datePicker()
+            .setTitleText(R.string.pick_date_title)
+            .setSelection(selectedDate ?: MaterialDatePicker.todayInUtcMilliseconds())
+            .setCalendarConstraints(constraints)
+            .build()
+
+        picker.addOnPositiveButtonClickListener { millis ->
+            selectedDate = millis
+            lastVisitedInput.setText(formatDate(millis))
+        }
+
+        picker.show(supportFragmentManager, "lastVisitedPicker")
     }
 
     private fun loadExistingPoint(id: Long) {
@@ -137,6 +167,9 @@ class AddEditActivity : AppCompatActivity() {
         methodInput.setText(point.returnMethod.label, false)
         notesInput.setText(point.notes)
 
+        selectedDate = point.lastVisited
+        selectedDate?.let { lastVisitedInput.setText(formatDate(it)) }
+
         selectedImageUri = point.imageUri?.let { Uri.parse(it) }
 
         if (selectedImageUri != null) {
@@ -159,7 +192,8 @@ class AddEditActivity : AppCompatActivity() {
             county = countyInput.text.toString(),
             returnMethod = method,
             notes = notesInput.text.toString().trim(),
-            imageUri = selectedImageUri?.toString()
+            imageUri = selectedImageUri?.toString(),
+            lastVisited = selectedDate
         )
 
         val errors = validate(draft)
