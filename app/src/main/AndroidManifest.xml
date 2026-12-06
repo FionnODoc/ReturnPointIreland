@@ -22,6 +22,10 @@
             android:exported="false"
             android:label="@string/point_list_title" />
         <activity
+            android:name=".MapListActivity"
+            android:exported="false"
+            android:label="@string/map_list_title" />
+        <activity
             android:name=".MapPickerActivity"
             android:exported="false" />
         <activity
