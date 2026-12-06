@@ -27,6 +27,7 @@ class MainActivity : AppCompatActivity() {
         when (item.itemId) {
             R.id.action_add -> startActivity(Intent(this, AddEditActivity::class.java))
             R.id.action_list -> startActivity(Intent(this, ReturnPointListActivity::class.java))
+            R.id.action_map -> startActivity(Intent(this, MapListActivity::class.java))
             else -> return super.onOptionsItemSelected(item)
         }
         return true
