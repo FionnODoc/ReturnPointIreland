@@ -40,4 +40,5 @@
     <string name="hint_latitude">Latitude (optional)</string>
     <string name="hint_longitude">Longitude (optional)</string>
     <string name="error_not_a_number">Enter a number, e.g. 52.2593</string>
+    <string name="set_location">Set location on map</string>
 </resources>
