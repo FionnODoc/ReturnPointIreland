@@ -1,9 +1,11 @@
 package org.setu.returnpoint
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
@@ -16,6 +18,9 @@ class ReturnPointAdapter(
 
     class PointViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
+
+        val pointImage: ImageView =
+            itemView.findViewById(R.id.pointImage)
 
         val nameText: TextView =
             itemView.findViewById(R.id.nameText)
@@ -60,6 +65,16 @@ class ReturnPointAdapter(
     ) {
 
         val point = points[position]
+
+        val imageUri = point.imageUri?.let { Uri.parse(it) }
+
+        if (imageUri != null) {
+            holder.pointImage.setImageURI(imageUri)
+        } else {
+            holder.pointImage.setImageResource(
+                android.R.drawable.ic_menu_gallery
+            )
+        }
 
         holder.nameText.text = point.name
 
