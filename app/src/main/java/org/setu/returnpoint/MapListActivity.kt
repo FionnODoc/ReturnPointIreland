@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
@@ -81,14 +82,24 @@ class MapListActivity : AppCompatActivity() {
             mapView.overlays.add(marker)
         }
 
-        // Centre map on first return point
-        points.firstOrNull()?.let { first ->
-
-            mapView.controller.setZoom(12.0)
-
-            mapView.controller.setCenter(
-                GeoPoint(first.latitude!!, first.longitude!!)
+        if (points.isEmpty()) {
+            // Nothing to show: centre on Ireland and say why the map is empty.
+            txtTitle.setText(R.string.map_empty)
+            mapView.controller.setZoom(7.0)
+            mapView.controller.setCenter(GeoPoint(53.4, -7.9))
+        } else if (points.size == 1) {
+            val only = points.first()
+            mapView.controller.setZoom(15.0)
+            mapView.controller.setCenter(GeoPoint(only.latitude!!, only.longitude!!))
+        } else {
+            // Zoom so every marker fits. This has to wait until the map
+            // has been laid out, because it needs the map's size.
+            val box = BoundingBox.fromGeoPoints(
+                points.map { GeoPoint(it.latitude!!, it.longitude!!) }
             )
+            mapView.post {
+                mapView.zoomToBoundingBox(box, false, 100)
+            }
         }
 
         mapView.invalidate()
