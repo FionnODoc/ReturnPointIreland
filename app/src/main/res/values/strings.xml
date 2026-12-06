@@ -37,4 +37,8 @@
     <string name="hint_last_visited">Last visited (optional)</string>
     <string name="pick_date_title">When did you last visit?</string>
     <string name="last_visited">Last visited: %1$s</string>
+    <string name="hint_latitude">Latitude (optional)</string>
+    <string name="hint_longitude">Longitude (optional)</string>
+    <string name="error_not_a_number">Enter a number, e.g. 52.2593</string>
+    <string name="set_location">Set location on map</string>
 </resources>
